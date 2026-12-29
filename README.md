@@ -33,7 +33,7 @@ Le statut du dossier n'est jamais saisi : il se calcule d'après les faits enreg
 
 ## Mon rôle
 
-Je suis responsable qualité, pas développeur. J'ai défini le besoin, les règles métier et le modèle de données, tranché les choix de conception et validé les écrans à l'usage. Claude Code, un agent de programmation, a écrit les formules, les scripts et les tests sous ma direction.
+J'ai défini le besoin, les règles métier et le modèle de données, tranché les choix de conception et validé les écrans à l'usage. Claude Code, un agent de programmation, a écrit les formules, les scripts et les tests sous ma direction.
 
 La [chronologie du projet](docs/Chronologie.md) raconte les six semaines de développement, incidents compris.
 
