@@ -1,141 +1,79 @@
-<p align="center">
-  <img src="images/avant-apres.png" alt="Audit ISO 17025. Avant : classeurs papier et tableur Excel. Avec Power Apps : l'écran d'accueil de la gestion des non-conformités" width="100%">
-</p>
-
 # Gestion des non-conformités
-## Power Apps × SharePoint × Power Automate pour un système qualité ISO/IEC 17025
 
-![Power Apps](https://img.shields.io/badge/Power%20Apps-742774)
-![Power Automate](https://img.shields.io/badge/Power%20Automate-0066FF)
-![SharePoint](https://img.shields.io/badge/SharePoint-038387)
-![Power Fx](https://img.shields.io/badge/Power%20Fx-5C2D91)
-![ISO/IEC 17025](https://img.shields.io/badge/ISO%2FIEC-17025-0A66C2)
-![PlantUML](https://img.shields.io/badge/PlantUML-6E4C9E)
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+Une application Power Apps qui suit chaque non-conformité d'un laboratoire accrédité ISO/IEC 17025, du signalement au rapport signé.
 
->  🎥 **Voir le projet en action** — ![YouTube](https://img.shields.io/badge/YouTube-%23FF0000.svg?logo=YouTube&logoColor=white)
--  ▶ Présentation générale : [en français](https://youtu.be/54l2evrDRsg) · [in English](https://youtu.be/oWrh44XMF6M)
--  ▶ Le processus de traitement : [en français](https://youtu.be/7p1tBGSLCGk) · [in English](https://youtu.be/DaTqv29k_VU)
--  🌐 [La page du projet sur le portfolio](https://sebastienoger.ca/projets/nonconformity-management)
+![Écran d'accueil de l'application : non-conformités ouvertes, actions en cours, vérifications planifiées et rapports à finaliser](images/accueil.png)
 
-Une application Power Apps qui porte tout le cycle d'une non-conformité (NC) dans un
-laboratoire d'essais accrédité ISO/IEC 17025 : déclaration, analyse des causes, actions,
-vérification d'efficacité, preuves, rapport PDF, signature et clôture.
+**Voir l'application en vidéo :** présentation générale, en [français](https://youtu.be/54l2evrDRsg) ou en [anglais](https://youtu.be/oWrh44XMF6M) · traitement d'un dossier, en [français](https://youtu.be/7p1tBGSLCGk) ou en [anglais](https://youtu.be/DaTqv29k_VU) · [page du projet](https://sebastienoger.ca/projets/nonconformity-management)
 
-Elle remplace le schéma classique « un classeur Excel sur un poste » par une application
-partagée, adossée à des listes SharePoint, avec une chaîne documentaire opposable en audit.
-Elle n'utilise que des **connecteurs standards** : aucune licence Premium, pas de Dataverse.
+**13 écrans · 3 flux automatisés · aucune licence Premium**
 
-Ce dépôt présente le projet : ce que fait l'application, comment elle est construite et
-comment elle a été menée. **Le code source de l'application n'y est pas publié.** Toutes les
-données montrées sont fictives.
+Toutes les données montrées sont fictives. Le code de l'application n'est pas publié.
 
-Auteur : Sébastien Oger.
+## Le problème
 
-## 🎥 Démonstrations vidéo
+Une cliente demande des comptes au laboratoire : ses éprouvettes ont été prélevées dans le mauvais sens. Il faut isoler la plaque, refaire les essais, trouver la cause, corriger la fiche de préparation, puis prouver que l'erreur ne revient pas. Deux mois plus tard, le rapport est refusé à la signature : rien n'indique que la cliente a été informée de l'issue.
 
-Le moyen le plus rapide de voir l'application réelle en action : **cliquer sur une vignette
-ouvre la vidéo** en français. Chaque vidéo existe aussi en anglais.
+Ce seul dossier fictif compte six actions, sept preuves et deux versions de rapport. Dans un classeur Excel, sur un seul poste, ces pièces se dispersent. Le jour de l'audit, il faut pourtant montrer qui a fait quoi, et quand.
 
-<table>
-  <tr>
-    <td width="50%" align="center"><a href="https://youtu.be/54l2evrDRsg"><img src="images/video-presentation.png" width="100%" alt="Présentation générale de l'application"></a></td>
-    <td width="50%" align="center"><a href="https://youtu.be/7p1tBGSLCGk"><img src="images/video-utilisation.png" width="100%" alt="Le processus de traitement d'une non-conformité dans l'application"></a></td>
-  </tr>
-  <tr>
-    <td align="center"><b>▶ <a href="https://youtu.be/54l2evrDRsg">Présentation générale</a></b><br/>Le parcours en six étapes, du signalement à la clôture, sur le jeu de démonstration.<br/><a href="https://youtu.be/oWrh44XMF6M">English version</a></td>
-    <td align="center"><b>▶ <a href="https://youtu.be/7p1tBGSLCGk">Le processus de traitement</a></b><br/>Déclaration, action immédiate, preuve, analyse causale, action corrective et suivi d'efficacité.<br/><a href="https://youtu.be/DaTqv29k_VU">English version</a></td>
-  </tr>
-</table>
+## La solution
 
-## Ce que fait l'application
+L'application réunit le dossier au même endroit et le conduit jusqu'à sa clôture.
 
-![Écran d'accueil de l'application](images/accueil.png)
-
-| Étape | Ce que l'utilisateur fait | Ce que l'application garantit |
+| Étape | Ce que fait l'utilisateur | Ce que l'application assure |
 |---|---|---|
-| Déclarer | Ouvre une NC, la décrit, désigne un responsable | Numéro attribué automatiquement, jamais renuméroté |
-| Analyser | Saisit une ou plusieurs causes racines, avec leurs « 5 pourquoi » | Une NC peut porter plusieurs analyses |
-| Agir | Crée des actions immédiates et correctives, y joint des preuves | Les preuves vont dans une bibliothèque du site, pas sur un espace personnel |
-| Vérifier | Planifie un suivi d'efficacité et y rattache les actions | Les statuts sont **calculés d'après les faits**, pas saisis |
-| Rapporter | Génère le rapport PDF, l'envoie en signature | Chaque version est conservée ; les titres sont figés à la signature |
-| Clôturer | Dépose le rapport signé | L'application ne signe rien : elle génère, réceptionne et archive |
+| Déclarer | Décrit l'écart, désigne un responsable | Un numéro attribué, jamais modifié |
+| Analyser | Saisit les causes et leurs « 5 pourquoi » | Plusieurs analyses possibles par dossier |
+| Agir | Planifie les actions, joint les preuves | Des preuves rangées dans un espace partagé |
+| Vérifier | Juge si les actions ont été efficaces | Un retour aux actions si la réponse est non |
+| Rapporter | Génère le rapport PDF, l'envoie à signer | Chaque version conservée |
+| Clore | Dépose le rapport signé, ferme le dossier | Des enregistrements figés |
 
-Trois écrans de pilotage donnent la vue transversale : actions, vérifications d'efficacité et
-rapports.
+Le statut du dossier n'est jamais saisi : il se calcule d'après les faits enregistrés. Les jugements, eux, restent humains : approuver, rejeter, signer, clore.
 
-## Le parcours d'une non-conformité
+## Mon rôle
 
-![De la non-conformité à sa résolution, en six étapes](images/parcours-en-six-etapes.png)
+Je suis responsable qualité, pas développeur. J'ai défini le besoin, les règles métier et le modèle de données, tranché les choix de conception et validé les écrans à l'usage. Claude Code, un agent de programmation, a écrit les formules, les scripts et les tests sous ma direction.
 
-L'utilisateur agit, le statut suit : il avance sur des faits enregistrés, jamais sur une saisie.
+La [chronologie du projet](docs/Chronologie.md) raconte les six semaines de développement, incidents compris.
 
-![Le processus détaillé, de la détection à la clôture](images/processus-detaille.png)
+## Construction
 
-La version de référence de ce parcours est tenue en PlantUML : le
-[logigramme](diagrammes/Logigramme-NC.svg) et le [cycle des statuts](diagrammes/Statut-NC.svg),
-avec la source de chaque règle dans [diagrammes/](diagrammes/README.md) (version anglaise :
-[diagrammes/en/](diagrammes/en/README.md)).
+![Les sept statuts d'une non-conformité : ouverte, en analyse, CAPA définie, CAPA en cours, en vérification d'efficacité, en signature, close. Sans action corrective, le dossier passe de l'analyse à la signature. Une efficacité non démontrée le ramène en CAPA ; un rapport refusé ou révisé, en vérification d'efficacité.](images/cycle-statuts.svg)
 
-## Architecture
+*CAPA : actions correctives et préventives.* Le détail se lit dans le [logigramme complet](diagrammes/Logigramme-NC.svg) et la [règle de calcul des statuts](diagrammes/Statut-NC.svg), [expliqués ici](diagrammes/README.md) et [en anglais](diagrammes/en/README.md).
 
-| Brique | Rôle |
-|---|---|
-| Application canevas Power Apps | 13 écrans, formules Power Fx |
-| Site SharePoint | 11 listes et bibliothèques : NC, analyses, actions, suivis, réunions, preuves, rapports, employés, deux référentiels. Elles sont créées par un script PnP PowerShell, qui tient lieu de modèle de données exécutable |
-| 3 flux Power Automate | Téléverser une preuve, générer le rapport PDF, déposer le rapport signé |
-| Gabarit du rapport | HTML converti en PDF par le flux |
+- **Power Apps** porte les 13 écrans, selon une [charte de design](docs/Charte-Design.md).
+- **SharePoint** garde les données dans 11 listes et bibliothèques : non-conformités, analyses, actions, suivis, réunions, preuves, registre des rapports, rapports PDF, employés, sources de détection et causes racines. Un script PowerShell les crée.
+- **Power Automate** exécute trois flux : déposer une preuve, générer le rapport PDF, déposer le rapport signé.
 
-Deux choix structurent le modèle :
+Deux choix structurent le modèle. Chaque enregistrement porte un lien direct vers sa non-conformité, parce que Power Fx ne fait pas de jointure. Aucun total n'est stocké : tout se recalcule à l'affichage, pour qu'un chiffre ne contredise jamais les dossiers.
 
-- **La NC est le pivot unique.** Chaque analyse, action, suivi, preuve et rapport porte un lien
-  direct vers sa NC, parce que Power Fx ne fait pas de jointure.
-- **Aucun agrégat stocké.** Un total enregistré finit toujours par diverger : tout est recalculé
-  à l'affichage.
+## Vérification
 
-## Le jeu de démonstration
+Un contrôle qui partage l'angle mort de ce qu'il contrôle ne fait que confirmer. Quatre contrôles indépendants appliquent cette règle :
 
-L'application est démontrée sur une PME imaginaire d'une vingtaine de personnes, un laboratoire
-d'essais sur matériaux métalliques.
+- avant chaque compilation, un script refuse la version qui ferait disparaître un écran ou un contrôle ;
+- avant chaque chargement, les données sont confrontées au schéma relevé sur le site ;
+- les statuts sont recalculés par un second programme, distinct de l'application ;
+- le PDF généré est comparé à une maquette produite sans code commun.
 
-- [Douze histoires de non-conformités](jeu-fictif/Douze-Histoires-Non-Conformites.md), de la
-  découverte de l'écart à la vérification d'efficacité.
-- Le [contrat narratif](jeu-fictif/Contrat-Narratif-Histoires.md) qui a cadré leur écriture, et
-  le [référentiel des employés fictifs](jeu-fictif/Referentiel-Employes-Fictifs.md).
-
-## La méthode
-
-Ce projet a été construit avec un agent de programmation, Claude Code. La règle qui en est
-sortie : **un contrôle qui partage l'angle mort de ce qu'il contrôle ne contrôle rien, il
-confirme.** Quatre garde-fous l'appliquent :
-
-- un garde-fou de compilation compare les fichiers à compiler à l'état synchronisé de
-  l'application, et refuse la passe qui ferait disparaître un écran ou un contrôle ;
-- un validateur confronte les données au schéma relevé sur le site, avant toute écriture ;
-- un script recalcule les statuts par une seconde implémentation, indépendante de celle de
-  l'application ;
-- un comparateur confronte le PDF généré par le flux à une maquette produite sans aucun code
-  partagé.
-
-Le premier est publié ici à titre d'exemple, avec ses 32 tests :
-[garde-fous/Garde-Compilation.py](garde-fous/Garde-Compilation.py). L'ensemble du projet en
-compte 151.
+Le projet compte 151 tests automatisés. Le premier contrôle est [publié ici](garde-fous/Garde-Compilation.py) avec ses 32 tests, qui se lancent avec Python seul :
 
 ```
 cd garde-fous
 python -m unittest test_garde_compilation
 ```
 
-Deux documents complètent ce tableau :
+La démonstration repose sur [douze histoires de non-conformités](jeu-fictif/Douze-Histoires-Non-Conformites.md), écrites pour un laboratoire d'essais imaginaire selon un [contrat narratif](jeu-fictif/Contrat-Narratif-Histoires.md) et avec des [employés fictifs](jeu-fictif/Referentiel-Employes-Fictifs.md).
 
-- la [chronologie du projet](docs/Chronologie.md) : les étapes, ce qui a cassé, ce qui a été
-  abandonné ;
-- la [charte de design](docs/Charte-Design.md) : les sept règles d'apparence des écrans.
+## Limites
 
-## Limites connues
+- L'application constate le dépôt d'un rapport signé ; elle ne vérifie pas la signature.
+- Une action corrective rejetée compte encore dans le calcul du statut : si c'est la seule, le dossier reste en CAPA.
+- Le dépôt du rapport signé, éprouvé de bout en bout en septembre 2026, reste à rejouer depuis la refonte visuelle d'octobre.
+- L'analyse des données sous Power BI, prévue au départ, est sortie du périmètre.
 
-- Le volet d'analyse de données sous Power BI, prévu au départ, n'a pas été réalisé.
-- Le téléversement par le contrôle moderne « Attachments » est suspendu : il n'existait pas
-  encore dans l'environnement utilisé.
-- Depuis la refonte visuelle, le dépôt du rapport signé n'a pas été rejoué depuis
-  l'application. Le détail est dans la [chronologie](docs/Chronologie.md).
+## Contact
+
+Sébastien Oger · [sebastienoger.ca](https://sebastienoger.ca)

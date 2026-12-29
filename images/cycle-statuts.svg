@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 300" width="1120" height="300" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17">
+<title>Les sept statuts d'une non-conformité, et ses trois chemins particuliers</title>
+<defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#103C5C"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B45309"/></marker></defs>
+<rect width="1120" height="300" rx="10" fill="#FFFFFF"/>
+<rect x="20" y="110" width="132" height="64" rx="8" fill="#DCEBFA" stroke="#103C5C"/>
+<text x="86" y="148" text-anchor="middle" font-weight="600" fill="#103C5C">Ouverte</text>
+<path d="M153 142H176" stroke="#103C5C" stroke-width="2" marker-end="url(#b)"/>
+<rect x="178" y="110" width="132" height="64" rx="8" fill="#DCEBFA" stroke="#103C5C"/>
+<text x="244" y="148" text-anchor="middle" font-weight="600" fill="#103C5C">En analyse</text>
+<path d="M311 142H334" stroke="#103C5C" stroke-width="2" marker-end="url(#b)"/>
+<rect x="336" y="110" width="132" height="64" rx="8" fill="#DCEBFA" stroke="#103C5C"/>
+<text x="402" y="138" text-anchor="middle" font-weight="600" fill="#103C5C">CAPA</text>
+<text x="402" y="160" text-anchor="middle" font-weight="600" fill="#103C5C">définie</text>
+<path d="M469 142H492" stroke="#103C5C" stroke-width="2" marker-end="url(#b)"/>
+<rect x="494" y="110" width="132" height="64" rx="8" fill="#DCEBFA" stroke="#103C5C"/>
+<text x="560" y="138" text-anchor="middle" font-weight="600" fill="#103C5C">CAPA</text>
+<text x="560" y="160" text-anchor="middle" font-weight="600" fill="#103C5C">en cours</text>
+<path d="M627 142H650" stroke="#103C5C" stroke-width="2" marker-end="url(#b)"/>
+<rect x="652" y="110" width="132" height="64" rx="8" fill="#DCEBFA" stroke="#103C5C"/>
+<text x="718" y="138" text-anchor="middle" font-weight="600" fill="#103C5C">En vérif</text>
+<text x="718" y="160" text-anchor="middle" font-weight="600" fill="#103C5C">efficacité</text>
+<path d="M785 142H808" stroke="#103C5C" stroke-width="2" marker-end="url(#b)"/>
+<rect x="810" y="110" width="132" height="64" rx="8" fill="#DCEBFA" stroke="#103C5C"/>
+<text x="876" y="148" text-anchor="middle" font-weight="600" fill="#103C5C">En signature</text>
+<path d="M943 142H966" stroke="#103C5C" stroke-width="2" marker-end="url(#b)"/>
+<rect x="968" y="110" width="132" height="64" rx="8" fill="#103C5C" stroke="#103C5C"/>
+<text x="1034" y="148" text-anchor="middle" font-weight="600" fill="#FFFFFF">Close</text>
+<path d="M244 109V62H876V107" fill="none" stroke="#103C5C" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#b)"/>
+<text x="560" y="48" text-anchor="middle" fill="#103C5C">aucune action corrective nécessaire</text>
+<path d="M696 175V214H582V177" fill="none" stroke="#B45309" stroke-width="2" marker-end="url(#o)"/>
+<text x="639" y="240" text-anchor="middle" fill="#B45309">efficacité</text>
+<text x="639" y="262" text-anchor="middle" fill="#B45309">non démontrée</text>
+<path d="M854 175V214H740V177" fill="none" stroke="#B45309" stroke-width="2" marker-end="url(#o)"/>
+<text x="797" y="240" text-anchor="middle" fill="#B45309">rapport refusé</text>
+<text x="797" y="262" text-anchor="middle" fill="#B45309">ou révisé</text>
+</svg>
