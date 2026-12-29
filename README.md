@@ -2,9 +2,11 @@
 
 Une application Power Apps qui suit chaque non-conformité d'un laboratoire accrédité ISO/IEC 17025, du signalement au rapport signé.
 
+Retrouver le projet sur mon portfolio : **[Gestion des non-conformités](https://sebastienoger.ca/projets/nonconformity-management)**
+
 ![Écran d'accueil de l'application : non-conformités ouvertes, actions en cours, vérifications planifiées et rapports à finaliser](images/accueil.png)
 
-**Voir l'application en vidéo :** présentation générale, en [français](https://youtu.be/54l2evrDRsg) ou en [anglais](https://youtu.be/oWrh44XMF6M) · traitement d'un dossier, en [français](https://youtu.be/7p1tBGSLCGk) ou en [anglais](https://youtu.be/DaTqv29k_VU) · [page du projet](https://sebastienoger.ca/projets/nonconformity-management)
+**Voir l'application en vidéo :** présentation générale, en [français](https://youtu.be/54l2evrDRsg) ou en [anglais](https://youtu.be/oWrh44XMF6M) · traitement d'un dossier, en [français](https://youtu.be/7p1tBGSLCGk) ou en [anglais](https://youtu.be/DaTqv29k_VU)
 
 **13 écrans · 3 flux automatisés · aucune licence Premium**
 
@@ -76,4 +78,4 @@ La démonstration repose sur [douze histoires de non-conformités](jeu-fictif/Do
 
 ## Contact
 
-Sébastien Oger · [sebastienoger.ca](https://sebastienoger.ca)
+[Sébastien Oger sur LinkedIn](https://www.linkedin.com/in/s%C3%A9bastien-oger-49009382)
